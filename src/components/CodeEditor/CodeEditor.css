@@ -1,0 +1,256 @@
+
+.code-editor-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+}
+
+/* Header Styles */
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #444;
+  flex-shrink: 0;
+}
+
+/* Language Tabs */
+.language-tabs {
+  display: flex;
+  gap: 5px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background: #3c3c3c;
+  color: #ccc;
+  border: none;
+  border-radius: 5px 5px 0 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background: #4a4a4a;
+  color: white;
+}
+
+.tab-btn.active {
+  background: #007acc;
+  color: white;
+}
+
+/* Control Buttons */
+.control-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 15px;
+  background: #3c3c3c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #4a4a4a;
+  transform: translateY(-1px);
+}
+
+.btn-run {
+  background: #28a745;
+}
+
+.btn-run:hover {
+  background: #218838;
+}
+
+.btn-clear {
+  background: #dc3545;
+}
+
+.btn-clear:hover {
+  background: #c82333;
+}
+
+/* Two Column Layout */
+.editor-preview-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  gap: 0;
+  overflow: hidden;
+  background: #2d2d2d;
+}
+
+/* Column Styles */
+.editor-column,
+.preview-column {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1e1e1e;
+}
+
+/* Section Headers */
+.section-header {
+  padding: 15px 20px;
+  background: #2d2d2d;
+  border-bottom: 1px solid #444;
+  flex-shrink: 0;
+}
+
+.section-header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Editor Wrapper */
+.editor-wrapper {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Monaco Editor Customization */
+.editor-wrapper .monaco-editor {
+  border-radius: 0 !important;
+}
+
+/* Output Wrapper */
+.output-wrapper {
+  flex: 1;
+  background: white;
+  overflow: auto;
+  position: relative;
+}
+
+.output-preview {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.output-preview iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: white;
+}
+
+/* Text Output Styles */
+.output-preview pre {
+  background: #f8f9fa;
+  padding: 20px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  height: 100%;
+  overflow: auto;
+}
+
+/* Python Output Styles */
+.python-output {
+  padding: 20px;
+  height: 100%;
+  overflow: auto;
+}
+
+.python-output h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.python-output pre {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid #e9ecef;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.python-output .note {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* Error Styles */
+.output-preview div[style*="color: red"] {
+  padding: 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .editor-preview-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .editor-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .language-tabs {
+    order: 2;
+  }
+  
+  .control-buttons {
+    order: 1;
+  }
+}
+
+/* Scrollbar Styling */
+.output-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.output-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.output-wrapper::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.output-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
